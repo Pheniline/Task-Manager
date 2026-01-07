@@ -1,3 +1,5 @@
+const taskRoutes = require("./routes/tasks");
+
 const express = require("express");
 
 const cors = require("cors");
@@ -12,6 +14,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Task Manager API is running 🚀");
 });
+
+app.use("/api/tasks", taskRoutes);
 
 // Start server
 const PORT = 5000;

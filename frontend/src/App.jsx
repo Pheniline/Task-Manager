@@ -27,6 +27,16 @@ function App() {
       method: "DELETE",
     });
     setTasks(tasks.filter((task) => task.id !== id));
+
+    const toggleTask = async (id) => {
+      const res = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+        method: "PATCH",
+      });
+
+      const updatedTask = await res.json();
+
+      setTasks(tasks.map((task) => (task.id === id ? updatedTask : task)));
+    };
   };
 
   return (
@@ -43,7 +53,16 @@ function App() {
       <ul>
         {tasks.map((task) => (
           <li key={task.id}>
-            {task.title}
+            <span
+              style={{
+                textDecoration: task.completed ? "line-through" : "none",
+                cursor: "pointer",
+              }}
+              onClick={() => toggleTask(task.id)}
+            >
+              {task.title}
+            </span>
+
             <button onClick={() => deleteTask(task.id)}>❌</button>
           </li>
         ))}
